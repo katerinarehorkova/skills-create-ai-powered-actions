@@ -9,8 +9,8 @@ async function run() {
   // Rate the joke using GitHub Models
   const rating = await rateJoke(joke, token);
 
-  // Set the output
-  core.setOutput("result", rating);
+  // Set the output as JSON for workflow fromJSON()
+  core.setOutput("result", JSON.stringify(rating));
 }
 
 module.exports = { run };
